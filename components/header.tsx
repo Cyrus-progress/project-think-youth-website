@@ -35,11 +35,20 @@ export function Header() {
             <Link href="#contact" className="text-foreground/80 hover:text-foreground transition-colors">
               Contact
             </Link>
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">Donate</Button>
+            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
+              <a href="https://tinyurl.com/cbjjz2mh" target="_blank" rel="noopener noreferrer">
+                Donate
+              </a>
+            </Button>
           </nav>
 
           {/* Mobile Menu Button */}
-          <button className="md:hidden p-2" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
+          <button
+            className="md:hidden p-2"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
+          >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
@@ -68,7 +77,16 @@ export function Header() {
             >
               Contact
             </Link>
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 w-full">Donate</Button>
+            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 w-full">
+              <a
+                href="https://tinyurl.com/cbjjz2mh"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Donate
+              </a>
+            </Button>
           </nav>
         )}
       </div>

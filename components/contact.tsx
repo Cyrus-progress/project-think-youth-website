@@ -16,11 +16,13 @@ export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-    setIsSubmitting(false)
+    const subject = `Website message from ${formData.name}`
+    const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    window.location.href = `mailto:projectthinkyouth@gmail.com?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`
     setIsSubmitted(true)
     setFormData({ name: "", email: "", message: "" })
   }
@@ -88,9 +90,10 @@ export function Contact() {
                   <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
                     <Send className="w-8 h-8 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-2">Message Sent!</h3>
+                  <h3 className="text-xl font-semibold text-foreground mb-2">Almost there!</h3>
                   <p className="text-muted-foreground mb-6">
-                    Thank you for reaching out. We will get back to you soon!
+                    Your email app should have opened with your message ready — just hit send. If it
+                    didn&apos;t open, email us directly at projectthinkyouth@gmail.com.
                   </p>
                   <Button variant="outline" className="bg-transparent" onClick={() => setIsSubmitted(false)}>
                     Send Another Message

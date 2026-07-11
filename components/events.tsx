@@ -4,13 +4,13 @@ import { Button } from "@/components/ui/button"
 
 const events = [
   {
-    title: "Book Drive",
+    title: "Spring Fundraiser",
     description:
-      "Project Think Youth collected new and gently used books for all ages and genres. Thank you for joining us in spreading the joy of reading!",
-    date: "October 2025 - Completed",
-    location: "Marpole Oakridge Community Centre, Vancouver BC",
-    image: "/images/book-drive.png",
-    instagramUrl: "https://www.instagram.com/p/DS07X3QgZMp/",
+      "Our Spring Fundraiser raised over $2,000 in support of the Tumbler Ridge community following the tragic February 2026 school shooting. With 10+ volunteers, we sold 30+ handmade bouquets. Thank you to everyone who donated, shared, and showed up.",
+    date: "April 2026",
+    location: "Vancouver, BC",
+    image: "/images/spring-fundraiser.png",
+    instagramUrl: "https://www.instagram.com/project_think_youth/",
     status: "completed",
   },
   {
@@ -24,13 +24,13 @@ const events = [
     status: "completed",
   },
   {
-    title: "Spring Fundraiser",
+    title: "Book Drive",
     description:
-      "Our Spring Fundraiser raised over $2,000 in support of the Tumbler Ridge community following the tragic February 2026 school shooting. With 10+ volunteers, we sold 30+ handmade bouquets. Thank you to everyone who donated, shared, and showed up.",
-    date: "April 2026",
-    location: "Vancouver, BC",
-    image: "/images/spring-fundraiser.png",
-    instagramUrl: "https://www.instagram.com/project_think_youth/",
+      "Project Think Youth collected new and gently used books for all ages and genres. Thank you for joining us in spreading the joy of reading!",
+    date: "October 2025 - Completed",
+    location: "Marpole Oakridge Community Centre, Vancouver BC",
+    image: "/images/book-drive.png",
+    instagramUrl: "https://www.instagram.com/p/DS07X3QgZMp/",
     status: "completed",
   },
 ]
@@ -119,6 +119,23 @@ export function Events() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <p className="text-muted-foreground mb-4">
+            Want to be part of our next event? Follow us to stay in the loop.
+          </p>
+          <Button asChild variant="outline" className="bg-transparent group">
+            <a
+              href="https://www.instagram.com/project_think_youth/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2"
+            >
+              Follow us on Instagram
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </Button>
         </div>
       </div>
     </section>
