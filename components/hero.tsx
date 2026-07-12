@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { Reveal } from "@/components/reveal"
 
 export function Hero() {
   return (
@@ -17,7 +16,7 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-6 text-center">
-        <Reveal>
+        <div className="animate-enter">
           <div className="flex items-center justify-center gap-4 mb-6">
             <span className="h-px w-10 bg-background/40" />
             <p className="text-background/80 text-sm md:text-base font-medium tracking-[0.25em] uppercase">
@@ -25,23 +24,23 @@ export function Hero() {
             </p>
             <span className="h-px w-10 bg-background/40" />
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={120}>
+        <div className="animate-enter" style={{ animationDelay: "0.12s" }}>
           <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-background leading-[1.02] tracking-tight mb-6 text-balance">
             Empowering Vancouver Youth
             <br />
             <span className="text-primary">To Lead</span>
           </h1>
-        </Reveal>
+        </div>
 
-        <Reveal delay={240}>
+        <div className="animate-enter" style={{ animationDelay: "0.24s" }}>
           <p className="text-lg md:text-xl text-background/90 max-w-2xl mx-auto mb-10 leading-relaxed">
             A youth-led nonprofit creating meaningful change through education and community initiatives
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={360}>
+        <div className="animate-enter" style={{ animationDelay: "0.36s" }}>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             {/* Huts-style pill + circular arrow */}
             <Link
@@ -65,7 +64,7 @@ export function Hero() {
               <Link href="#about">Learn More</Link>
             </Button>
           </div>
-        </Reveal>
+        </div>
       </div>
 
       {/* Scroll Indicator */}

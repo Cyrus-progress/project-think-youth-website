@@ -1,12 +1,87 @@
 "use client"
 
-export function FlyingButterfly() {
+import { useEffect, useRef } from "react"
+
+export function FlyingButterfly({
+  top = "8rem",
+  size = 120,
+  duration = 13,
+  delay = 0,
+}: {
+  top?: string
+  size?: number
+  duration?: number
+  delay?: number
+}) {
+  const repelRef = useRef<HTMLDivElement>(null)
+  const flutterRef = useRef<HTMLDivElement>(null)
+  const offset = useRef({ x: 0, y: 0 })
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    const RADIUS = 140 // px: how close the cursor must get before the butterfly reacts
+    const MAX = 100 // px: how far it drifts away from the cursor
+    const EASE = 0.14 // 0-1: higher = snappier reaction, lower = calmer glide
+
+    const cursor = { x: -9999, y: -9999 }
+    let raf = 0
+
+    const onMove = (e: MouseEvent) => {
+      cursor.x = e.clientX
+      cursor.y = e.clientY
+    }
+
+    // Single rAF loop: measured position always reflects the applied offset (no CSS
+    // transition lag), so there is no feedback jitter. Smoothing is done here via EASE.
+    const tick = () => {
+      const el = flutterRef.current
+      const wrap = repelRef.current
+      if (el && wrap) {
+        const rect = el.getBoundingClientRect()
+        const cx = rect.left + rect.width / 2
+        const cy = rect.top + rect.height / 2
+        const baseX = cx - offset.current.x
+        const baseY = cy - offset.current.y
+        const dx = baseX - cursor.x
+        const dy = baseY - cursor.y
+        const dist = Math.hypot(dx, dy)
+        let tx = 0
+        let ty = 0
+        if (dist < RADIUS && dist > 0.001) {
+          const push = ((RADIUS - dist) / RADIUS) * MAX
+          tx = (dx / dist) * push
+          ty = (dy / dist) * push
+        }
+        offset.current.x += (tx - offset.current.x) * EASE
+        offset.current.y += (ty - offset.current.y) * EASE
+        wrap.style.transform = `translate(${offset.current.x}px, ${offset.current.y}px)`
+      }
+      raf = requestAnimationFrame(tick)
+    }
+
+    raf = requestAnimationFrame(tick)
+    window.addEventListener("mousemove", onMove, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener("mousemove", onMove)
+    }
+  }, [])
+
   return (
-    <div className="fixed top-32 left-0 z-50 pointer-events-none butterfly-fly">
-      <div className="butterfly-flutter">
+    <div
+      ref={repelRef}
+      className="fixed left-0 z-50 pointer-events-none"
+      style={{ top, willChange: "transform" }}
+    >
+      <div
+        className="butterfly-fly"
+        style={{ animationDuration: `${duration}s`, animationDelay: `${delay}s` }}
+      >
+        <div ref={flutterRef} className="butterfly-flutter">
         <svg
-          width="120"
-          height="90"
+          width={size}
+          height={size * 0.75}
           viewBox="0 0 1200 900"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -190,6 +265,7 @@ export function FlyingButterfly() {
             <ellipse cx="880" cy="500" rx="30" ry="12" transform="rotate(20,880,500)" />
           </g>
         </svg>
+        </div>
       </div>
     </div>
   )

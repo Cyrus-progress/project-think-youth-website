@@ -99,7 +99,7 @@ export function Team() {
                   src={member.image || "/placeholder.svg"}
                   alt={member.name}
                   style={{ objectPosition: member.objectPosition, transform: `scale(${member.scale})` }}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
                 />
                 {/* Subtle glow effect on hover */}
                 <div className="absolute inset-0 rounded-full bg-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>

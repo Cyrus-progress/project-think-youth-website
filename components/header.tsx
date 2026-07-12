@@ -2,24 +2,38 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-6 py-4">
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 backdrop-blur-md transition-all duration-300 ${
+        scrolled
+          ? "bg-background/95 border-b border-border shadow-sm"
+          : "bg-background/60 border-b border-transparent"
+      }`}
+    >
+      <div className={`container mx-auto px-6 transition-all duration-300 ${scrolled ? "py-2" : "py-4"}`}>
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
+          <Link href="/" className="logo-flutter flex items-center gap-3">
             <Image
               src="/images/logo.png"
               alt="Project Think Youth Logo"
               width={60}
               height={60}
-              className="rounded-full"
+              className={`logo-img rounded-full transition-all duration-300 ${scrolled ? "w-11 h-11" : "w-14 h-14"}`}
             />
             <span className="text-xl font-bold text-foreground hidden sm:block">Project Think Youth</span>
           </Link>
