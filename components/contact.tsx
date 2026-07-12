@@ -144,7 +144,7 @@ export function Contact() {
                   </div>
                   <Button
                     type="submit"
-                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                    className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? "Sending..." : "Send Message"}

@@ -1,4 +1,5 @@
 import { BookOpen, Heart, ArrowRight } from "lucide-react"
+import { Reveal } from "@/components/reveal"
 
 const focusAreas = [
   {
@@ -45,9 +46,10 @@ export function About() {
             {/* Focus Cards - 40% */}
             <div className="lg:col-span-2 flex flex-col gap-4">
               {focusAreas.map((area, index) => (
-                <div
+                <Reveal
                   key={index}
-                  className="bg-card border border-border rounded-xl p-6 border-l-4 border-l-primary hover:shadow-lg transition-shadow"
+                  delay={index * 100}
+                  className="bg-card border border-border rounded-2xl p-6 border-l-4 border-l-primary transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                 >
                   <div className="flex items-center gap-4 mb-3">
                     <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -56,7 +58,7 @@ export function About() {
                     <h3 className="text-lg font-semibold text-foreground">{area.title}</h3>
                   </div>
                   <p className="text-muted-foreground pl-14">{area.description}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>

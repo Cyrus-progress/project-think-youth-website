@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/reveal"
+
 export function Team() {
   const teamMembers = [
     {
@@ -86,9 +88,9 @@ export function Team() {
 
         {/* Team Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {teamMembers.map((member) => (
+          {teamMembers.map((member, index) => (
+            <Reveal key={member.name} delay={(index % 3) * 90}>
             <div
-              key={member.name}
               className="group flex flex-col items-center text-center transition-transform duration-300 hover:scale-105"
             >
               {/* Profile Photo */}
@@ -116,6 +118,7 @@ export function Team() {
                 </span>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -35,7 +35,7 @@ export function Header() {
             <Link href="#contact" className="text-foreground/80 hover:text-foreground transition-colors">
               Contact
             </Link>
-            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button asChild className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
               <a href="https://tinyurl.com/cbjjz2mh" target="_blank" rel="noopener noreferrer">
                 Donate
               </a>
@@ -77,7 +77,7 @@ export function Header() {
             >
               Contact
             </Link>
-            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 w-full">
+            <Button asChild className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 w-full">
               <a
                 href="https://tinyurl.com/cbjjz2mh"
                 target="_blank"
