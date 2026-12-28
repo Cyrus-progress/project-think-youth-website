@@ -19,9 +19,9 @@ export function Team() {
     {
       name: "Chelsea Zhong",
       title: "Creative Director",
-      image: "/images/chelsea-zhong-new.jpg",
-      objectPosition: "center",
-      scale: 1.25,
+    image: "/images/chelsea-zhong-new.jpg",
+    objectPosition: "center",
+    scale: 1,
     },
     {
       name: "Cyrus Ho",
