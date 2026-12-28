@@ -1,65 +1,17 @@
-import { BookOpen, Heart, ArrowRight } from "lucide-react"
-
-const focusAreas = [
-  {
-    icon: BookOpen,
-    title: "Education",
-    description: "Improving access to learning resources through initiatives like our book drives.",
-  },
-  {
-    icon: Heart,
-    title: "Community",
-    description: "Supporting vulnerable populations through fundraisers and service projects.",
-  },
-  {
-    icon: ArrowRight,
-    title: "Growth",
-    description: "Expanding opportunities for at-risk youth to learn, lead, and create change.",
-  },
-]
-
 export function About() {
   return (
     <section id="about" className="py-20 md:py-32 bg-background">
       <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
-            {/* Mission Text - 60% */}
-            <div className="lg:col-span-3">
-              <p className="text-sm font-semibold text-primary uppercase tracking-widest mb-4">
-                Our Mission
-              </p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-8">
-                Project Think Youth is a youth-led non-profit organization dedicated to empowering young people.
-              </h2>
-              <div className="text-lg md:text-xl text-muted-foreground leading-relaxed space-y-6">
-                <p>
-                  From book drives supporting the youth homelessness population to programs promoting mental health and education, we create meaningful change in our communities.
-                </p>
-                <p>
-                  Looking ahead, we aim to expand our educational initiatives and create more opportunities for at-risk youth. Project Think Youth looks forward to continuing to grow as a youth-driven organization that empowers young people to learn, lead, and create lasting change.
-                </p>
-              </div>
-            </div>
-
-            {/* Focus Cards - 40% */}
-            <div className="lg:col-span-2 flex flex-col gap-4">
-              {focusAreas.map((area, index) => (
-                <div
-                  key={index}
-                  className="bg-card border border-border rounded-xl p-6 border-l-4 border-l-primary hover:shadow-lg transition-shadow"
-                >
-                  <div className="flex items-center gap-4 mb-3">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                      <area.icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-foreground">{area.title}</h3>
-                  </div>
-                  <p className="text-muted-foreground pl-14">{area.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="max-w-4xl mx-auto">
+          <p className="text-sm font-semibold text-primary uppercase tracking-widest mb-4">
+            Our Mission
+          </p>
+          <p className="text-2xl md:text-3xl font-bold text-foreground leading-snug mb-8 text-pretty">
+            At Project Think Youth, we believe every young person deserves to feel understood, supported, and included. As a youth-led nonprofit, our mission is to empower children and youth with disabilities and diverse learning needs by raising awareness, promoting inclusivity, and creating opportunities for meaningful connection.
+          </p>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-pretty">
+            At Project Think Youth, we accomplish our mission through targeted fundraising initiatives and meaningful partnerships with other nonprofit organizations. By raising funds for organizations that support youth, stimulating brain activity through our interactive fidgets, and encouraging non-monetary donations through book drives, we aim to support youth development and create a lasting positive impact on our community.
+          </p>
         </div>
       </div>
     </section>

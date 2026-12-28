@@ -3,31 +3,41 @@ export function Team() {
     {
       name: "Bella Liu",
       title: "Founder & Executive Director",
-      house: "Slytherin",
       image: "/images/bella-liu-new.png",
       objectPosition: "center 32%",
       scale: 1.7,
     },
     {
       name: "Christine Wang",
-      title: "Director of Outreach & Founding Member",
-      house: "Slytherin",
+      title: "Deputy Director",
       image: "/images/christine-wang-new.png",
       objectPosition: "center 22%",
       scale: 1.7,
     },
     {
+      name: "Chelsea Zhong",
+      title: "Creative Director",
+      image: "/images/chelsea-zhong-new.jpg",
+      objectPosition: "center",
+      scale: 1.25,
+    },
+    {
       name: "Cyrus Ho",
       title: "Director of Fundraising",
-      house: "Slytherin",
       image: "/images/cyrus-ho-new.png",
       objectPosition: "center 34%",
       scale: 1.5,
     },
     {
+      name: "Hazel Chan",
+      title: "Director of Finance",
+      image: "/images/hazel-chan-new.png",
+      objectPosition: "center 22%",
+      scale: 2.3,
+    },
+    {
       name: "Avani Khare",
       title: "Director of Community Relations",
-      house: "Gryffindor",
       image: "/images/avani-khare-new.png",
       objectPosition: "34% 40%",
       scale: 1.3,
@@ -35,34 +45,16 @@ export function Team() {
     {
       name: "Chloe Sun",
       title: "Director of Volunteering",
-      house: "Ravenclaw/Gryffindor",
       image: "/images/chloe-sun-new.png",
       objectPosition: "center 42%",
       scale: 1.1,
     },
     {
-      name: "Thomas Chen",
-      title: "Director of Team Operations",
-      house: "Hufflepuff",
-      image: "/images/thomas-chen-new.png",
-      objectPosition: "42% 40%",
-      scale: 1.2,
-    },
-    {
-      name: "Cathie Dang",
+      name: "Catherine Dang",
       title: "Junior Director of Volunteering",
-      house: "Gryffindor",
       image: "/images/cathie-dang-new.png",
       objectPosition: "54% 40%",
       scale: 1.2,
-    },
-    {
-      name: "Hazel Chan",
-      title: "Director of Finance",
-      house: "Gryffindor",
-      image: "/images/hazel-chan-new.png",
-      objectPosition: "center 22%",
-      scale: 2.3,
     },
   ]
 
@@ -107,14 +99,9 @@ export function Team() {
               <h3 className="text-2xl font-serif font-bold text-foreground mb-2">
                 {member.name}
               </h3>
-              <p className="text-md text-muted-foreground mb-3 max-w-xs">
+              <p className="text-md text-muted-foreground">
                 {member.title}
               </p>
-              <div className="inline-block px-3 py-1 bg-card rounded-full border border-border">
-                <span className="text-sm text-muted-foreground font-medium">
-                  {member.house}
-                </span>
-              </div>
             </div>
           ))}
         </div>
