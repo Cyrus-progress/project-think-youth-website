@@ -8,9 +8,9 @@
 :root {
   --background: oklch(0.93 0.03 220);
   --foreground: oklch(0.15 0.03 250);
-  --card: oklch(0.96 0.025 220);
+  --card: oklch(0.99 0.006 220);
   --card-foreground: oklch(0.15 0.03 250);
-  --popover: oklch(0.96 0.025 220);
+  --popover: oklch(0.99 0.006 220);
   --popover-foreground: oklch(0.15 0.03 250);
   --primary: oklch(0.45 0.15 250);
   --primary-foreground: oklch(0.98 0.01 220);
@@ -77,7 +77,8 @@
 }
 
 @theme inline {
-  --font-sans: "Playfair Display", "Georgia", serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", "Georgia", serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -124,6 +125,17 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Huts-style: elegant serif headlines, clean sans body */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-playfair), "Playfair Display", "Georgia", serif;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: oklch(0.45 0.15 250 / 0.18);
+  }
 }
 
 /* Butterfly animation */
@@ -169,4 +181,96 @@
 
 .butterfly-flutter {
   animation: flutter 0.15s ease-in-out infinite;
+}
+
+/* Huts-style scroll reveals: fade + rise as elements enter the viewport */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+[data-reveal][data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Slow cinematic hero zoom (stand-in for Huts' background video) */
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+.hero-kenburns {
+  animation: kenburns 20s ease-out forwards;
+}
+
+/* Hero entrance: staggered fade + rise (+ soft blur) on page load */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.animate-enter {
+  animation: fadeRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Logo butterfly flutter on hover */
+@keyframes logoWiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-9deg);
+  }
+  70% {
+    transform: rotate(7deg);
+  }
+}
+.logo-flutter:hover .logo-img {
+  animation: logoWiggle 0.6s ease-in-out;
+}
+
+/* Respect users who prefer reduced motion: stop the flying butterfly,
+   flutter, reveals, hero zoom, entrance, and other looping animations/transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-fly,
+  .butterfly-flutter,
+  .hero-kenburns,
+  .animate-enter {
+    animation: none !important;
+  }
+
+  .animate-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

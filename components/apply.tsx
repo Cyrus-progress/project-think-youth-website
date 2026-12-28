@@ -20,7 +20,7 @@ export function Apply() {
 
           {/* Benefits Grid */}
           <div className="grid md:grid-cols-3 gap-6 mb-12">
-            <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-lg p-6 border border-primary-foreground/20">
+            <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-2xl p-6 border border-primary-foreground/20">
               <div className="bg-primary-foreground/20 rounded-full w-12 h-12 flex items-center justify-center mb-4">
                 <Users size={24} className="text-primary-foreground" />
               </div>
@@ -32,7 +32,7 @@ export function Apply() {
               </p>
             </div>
 
-            <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-lg p-6 border border-primary-foreground/20">
+            <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-2xl p-6 border border-primary-foreground/20">
               <div className="bg-primary-foreground/20 rounded-full w-12 h-12 flex items-center justify-center mb-4">
                 <Lightbulb size={24} className="text-primary-foreground" />
               </div>
@@ -44,7 +44,7 @@ export function Apply() {
               </p>
             </div>
 
-            <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-lg p-6 border border-primary-foreground/20">
+            <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-2xl p-6 border border-primary-foreground/20">
               <div className="bg-primary-foreground/20 rounded-full w-12 h-12 flex items-center justify-center mb-4">
                 <Heart size={24} className="text-primary-foreground" />
               </div>
@@ -58,7 +58,7 @@ export function Apply() {
           </div>
 
           {/* What We're Looking For */}
-          <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-lg p-8 md:p-12 border border-primary-foreground/20 mb-12">
+          <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-primary-foreground/20 mb-12">
             <h3 className="text-2xl md:text-3xl font-bold text-primary-foreground mb-6">
               Who Should Apply?
             </h3>
@@ -89,7 +89,7 @@ export function Apply() {
             </p>
             <Button
               asChild
-              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-lg px-10 py-7 h-auto font-semibold shadow-lg hover:shadow-xl transition-all"
+              className="rounded-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-lg px-10 py-7 h-auto font-semibold shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5"
             >
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSccPJ41FmzoiVp0q57RleWjZga-8o5I_EWFtC6Ub2L3gbfafQ/viewform?usp=dialog"

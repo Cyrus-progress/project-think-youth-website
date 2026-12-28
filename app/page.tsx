@@ -12,7 +12,9 @@ import { FlyingButterfly } from "@/components/flying-butterfly"
 export default function Home() {
   return (
     <main className="min-h-screen relative overflow-hidden">
-      <FlyingButterfly />
+      <FlyingButterfly top="6rem" size={120} duration={13} delay={-3} />
+      <FlyingButterfly top="42%" size={74} duration={18} delay={-8} />
+      <FlyingButterfly top="70%" size={56} duration={22} delay={-13} />
       <Header />
       <Hero />
       <About />

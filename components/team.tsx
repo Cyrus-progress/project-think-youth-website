@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/reveal"
+
 export function Team() {
   const teamMembers = [
     {
@@ -78,31 +80,32 @@ export function Team() {
 
         {/* Team Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {teamMembers.map((member) => (
-            <div
-              key={member.name}
-              className="group flex flex-col items-center text-center transition-transform duration-300 hover:scale-105"
-            >
-              {/* Profile Photo */}
-              <div className="relative mb-6 w-48 h-48 rounded-full overflow-hidden border-4 border-card shadow-lg group-hover:shadow-2xl transition-shadow duration-300">
-                <img
-                  src={member.image || "/placeholder.svg"}
-                  alt={member.name}
-                  style={{ objectPosition: member.objectPosition, transform: `scale(${member.scale})` }}
-                  className="w-full h-full object-cover"
-                />
-                {/* Subtle glow effect on hover */}
-                <div className="absolute inset-0 rounded-full bg-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
-              </div>
+          {teamMembers.map((member, index) => (
+            <Reveal key={member.name} delay={(index % 3) * 90}>
+              <div
+                className="group flex flex-col items-center text-center transition-transform duration-300 hover:scale-105"
+              >
+                {/* Profile Photo */}
+                <div className="relative mb-6 w-48 h-48 rounded-full overflow-hidden border-4 border-card shadow-lg group-hover:shadow-2xl transition-shadow duration-300">
+                  <img
+                    src={member.image || "/placeholder.svg"}
+                    alt={member.name}
+                    style={{ objectPosition: member.objectPosition, transform: `scale(${member.scale})` }}
+                    className="w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+                  />
+                  {/* Subtle glow effect on hover */}
+                  <div className="absolute inset-0 rounded-full bg-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+                </div>
 
-              {/* Member Info */}
-              <h3 className="text-2xl font-serif font-bold text-foreground mb-2">
-                {member.name}
-              </h3>
-              <p className="text-md text-muted-foreground">
-                {member.title}
-              </p>
-            </div>
+                {/* Member Info */}
+                <h3 className="text-2xl font-serif font-bold text-foreground mb-2">
+                  {member.name}
+                </h3>
+                <p className="text-md text-muted-foreground">
+                  {member.title}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
