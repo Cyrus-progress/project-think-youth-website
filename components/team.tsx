@@ -45,9 +45,9 @@ export function Team() {
     {
       name: "Chloe Sun",
       title: "Director of Volunteering",
-      image: "/images/chloe-sun-new.png",
-      objectPosition: "center 42%",
-      scale: 1.1,
+      image: "/images/chloe-sun-new.jpg",
+      objectPosition: "center",
+      scale: 1,
     },
     {
       name: "Catherine Dang",
